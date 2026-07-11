@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #f5f7fb;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background: #4c6ef5;
+            padding: 18px 30px;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4c6ef5;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #eef2ff;
+            padding: 20px;
+            border-left: 5px solid #4c6ef5;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .input-item {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .value {
+            color: #555;
+        }
+
+        .result {
+            background: #e8f0ff;
+            padding: 22px;
+            border-left: 6px solid #4c6ef5;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #3b44d0;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #4c6ef5;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #3b5ce0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">Prediction Summary</div>
+
+    <div class="container">
+
+        <div class="result">
+            Predicted Math Score: <strong>{{ results }}</strong>
+        </div>
+
+        <div class="section-title">Input Details</div>
+
+        <div class="info-box">
+            <div class="input-item"><span class="label">Gender:</span> <span class="value">{{ gender }}</span></div>
+            <div class="input-item"><span class="label">Ethnicity:</span> <span class="value">{{ ethnicity }}</span></div>
+            <div class="input-item"><span class="label">Parental Education:</span> <span class="value">{{ parental }}</span></div>
+            <div class="input-item"><span class="label">Lunch Type:</span> <span class="value">{{ lunch }}</span></div>
+            <div class="input-item"><span class="label">Preparation Course:</span> <span class="value">{{ course }}</span></div>
+            <div class="input-item"><span class="label">Reading Score:</span> <span class="value">{{ reading }}</span></div>
+            <div class="input-item"><span class="label">Writing Score:</span> <span class="value">{{ writing }}</span></div>
+        </div>
+
+        <!-- Chart -->
+        <canvas id="scoreChart" style="margin-top:20px;"></canvas>
+
+        <script>
+            const ctx = document.getElementById('scoreChart');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Reading Score', 'Writing Score', 'Predicted Math'],
+                    datasets: [{
+                        label: 'Score Comparison',
+                        data: [
+                            {{ reading }},
+                            {{ writing }},
+                            {{ results }}
+                        ],
+                        backgroundColor: ['#4c6ef5', '#5f77ff', '#758bff'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <br><br>
+
+        <a href="/predictdata" class="btn">← Predict Again</a>
+        &nbsp;&nbsp;
+        <a href="/" class="btn">Go to Home</a>
+
+    </div>
+
+</body>
+</html>
